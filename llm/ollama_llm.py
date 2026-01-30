@@ -1,4 +1,4 @@
-timport requests
+import requests
 
 class OllamaLLM:
     def __init__(self, model="llama3.2:3b"):
