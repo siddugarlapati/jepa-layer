@@ -1,6 +1,30 @@
 [
   {
-    "input": "explain backtracking to me",
-    "action": "hint"
+    "input": "what is risc-V systems",
+    "action": "explain"
+  },
+  {
+    "input": "yes i do ",
+    "action": "explain"
+  },
+  {
+    "input": "i want to dive deeper and i want to learn about risc-v processors ",
+    "action": "explain"
+  },
+  {
+    "input": "yes i do know what computer architecture ",
+    "action": "explain"
+  },
+  {
+    "input": "cpu is the box of the computer in which we keep cpu ram and gpu ",
+    "action": "explain"
+  },
+  {
+    "input": "yea the box",
+    "action": "explain"
+  },
+  {
+    "input": "shape",
+    "action": "explain"
   }
 ]

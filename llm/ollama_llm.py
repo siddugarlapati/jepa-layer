@@ -1,7 +1,7 @@
-import requests
+timport requests
 
 class OllamaLLM:
-    def __init__(self, model="llama3.2"):
+    def __init__(self, model="llama3.2:3b"):
         self.url = "http://localhost:11434/api/generate"
         self.model = model
 
