@@ -1,30 +1,46 @@
 [
   {
-    "input": "what is risc-V systems",
+    "input": "explain photosysthesis",
     "action": "explain"
   },
   {
-    "input": "yes i do ",
+    "input": "photosynthesis is the process where a plant gets energy, the main purpose of photosynthesis is to make the plant slef sustainable so it makes its own food",
     "action": "explain"
   },
   {
-    "input": "i want to dive deeper and i want to learn about risc-v processors ",
+    "input": "sure",
     "action": "explain"
   },
   {
-    "input": "yes i do know what computer architecture ",
+    "input": "have no idea",
     "action": "explain"
   },
   {
-    "input": "cpu is the box of the computer in which we keep cpu ram and gpu ",
-    "action": "explain"
+    "input": "explain photosyntheis",
+    "action": "backtrack"
   },
   {
-    "input": "yea the box",
-    "action": "explain"
+    "input": "it makes food",
+    "action": "backtrack"
   },
   {
-    "input": "shape",
-    "action": "explain"
+    "input": "energy?",
+    "action": "backtrack"
+  },
+  {
+    "input": "i dont know",
+    "action": "backtrack"
+  },
+  {
+    "input": "no can you tell me",
+    "action": "backtrack"
+  },
+  {
+    "input": "teach me chemical bonding",
+    "action": "hint"
+  },
+  {
+    "input": "teach me chemical bonding ",
+    "action": "hint"
   }
 ]

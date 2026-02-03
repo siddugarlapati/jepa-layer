@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-main: #f9f7f2;
+  /* Light Parchment */
+  --bg-sidebar: #1a2a40;
+  /* Oxford Blue */
+  --sidebar-text: #e0e6ed;
+  --accent-gold: #b8860b;
+  /* Dark Goldenrod */
+  --accent-ink: #2c3e50;
+  --text-primary: #2c3639;
+  --text-secondary: #5a6a70;
+  --bubble-user: #ffffff;
+  --bubble-tutor: #f0f4f8;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(184, 134, 11, 0.03) 0%, transparent 40%),
+    url("https://www.transparenttextures.com/patterns/felt.png");
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+.serif {
+  font-family: 'EB Garamond', serif;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.history-item {
+  transition: all 0.2s;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 8px 12px;
+  color: var(--sidebar-text);
+  opacity: 0.8;
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+  padding-left: 16px;
+}
+
+.send-button {
+  transition: transform 0.2s, background 0.2s;
+}
+
+.send-button:hover {
+  transform: scale(1.05);
+  background: var(--accent-gold) !important;
+  color: white !important;
+}
+
+input,
+button {
+  font-family: inherit;
+}
