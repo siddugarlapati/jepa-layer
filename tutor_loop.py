@@ -16,7 +16,9 @@ mastery = Mastery()
 memory = Memory()
 vector_memory = VectorMemory()
 
-z_prev = None
+def reset_tutor():
+    global z_prev
+    z_prev = None
 
 def tutor_step(user_text):
     global z_prev
@@ -25,10 +27,8 @@ def tutor_step(user_text):
         e = embedder.encode(user_text)
         z = projector(e)
 
-    if z_prev is None:
-        z_prev = z
-
-    action = plan(z_prev, world_model, mastery)
+    # Plan based on the NEW state (what the student just said)
+    action = plan(z, world_model, mastery)
 
     # RAG: Retrieve context from history
     past_context = vector_memory.search(user_text, top_k=3)
@@ -37,23 +37,26 @@ def tutor_step(user_text):
     prompt = f"""
 You are an adaptive AI tutor.
 
-Relevant Chat History/Context:
+Relevant Chat History/Context (may be empty or from previous topics):
 {context_str}
 
-Current Action to take: {action}
+Current Pedagogical Action: {action}
+
+Student's Latest Message:
+"{user_text}"
 
 Rules:
-- ask: ask ONE diagnostic question
-- explain: explain simply step-by-step
-- hint: give only a hint
-- backtrack: teach prerequisite
-- Use the context to stay on topic and avoid repeating yourself or hallucinating.
-
-Student answer:
-"{user_text}"
+1. If the student has switched topics (e.g., from trees to calculus), IGNORE the old context and follow the new topic.
+2. Follow the Current Pedagogical Action:
+   - ask: ask ONE diagnostic question about the current topic
+   - explain: explain simply step-by-step
+   - hint: give only a hint
+   - backtrack: teach a prerequisite concept
+3. Use the history only if it's relevant to the current topic.
 """
 
     reply = llm.generate(prompt)
+
 
     # Save to both memories
     memory.add({

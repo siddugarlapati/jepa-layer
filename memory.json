@@ -42,5 +42,25 @@
   {
     "input": "teach me chemical bonding ",
     "action": "hint"
+  },
+  {
+    "input": "Tell me about calculus",
+    "action": "explain"
+  },
+  {
+    "input": "It is the process by which plants make food using sunlight.",
+    "action": "explain"
+  },
+  {
+    "input": "Tell me about photosynthesis",
+    "action": "ask"
+  },
+  {
+    "input": "Actually, I want to learn about Calculus now. Can you explain integration?",
+    "action": "ask"
+  },
+  {
+    "input": "What is a derivative?",
+    "action": "ask"
   }
 ]

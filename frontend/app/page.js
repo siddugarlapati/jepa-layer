@@ -50,6 +50,16 @@ export default function Home() {
     }
   };
 
+  const handleReset = async () => {
+    try {
+      await fetch('http://localhost:8000/reset', { method: 'POST' });
+      setMessages([{ role: 'tutor', content: 'The study has been reset. What new topic shall we explore, scholar?' }]);
+      setMastery(0.5);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <main style={styles.container}>
       {/* Sidebar */}
@@ -65,8 +75,8 @@ export default function Home() {
             <span>SESSION LOGS</span>
           </div>
           <div style={styles.historyList}>
+            <div className="history-item" onClick={handleReset}>+ New Session</div>
             <div className="history-item">Current Research Topic</div>
-            <div className="history-item">Prerequisite Foundations</div>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from tutor_loop import tutor_step
+from tutor_loop import tutor_step, reset_tutor
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
@@ -32,6 +32,11 @@ async def chat(request: ChatRequest):
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
 
+
+@app.post("/reset")
+async def reset():
+    reset_tutor()
+    return {"message": "Session reset successful"}
 
 @app.get("/health")
 async def health():
